@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest Pin Sharer",
+  "version": "1.0",
+  "description": "Compartilhe pins no Pinterest com imagem, titulo, descricao e link monetizado",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://*.mercadolivre.com.br/*",
+    "https://*.mercadolibre.com/*",
+    "https://*.mlstatic.com/*",
+    "https://*.mlcdn.com.br/*",
+    "https://a-static.mlcdn.com.br/*",
+    "https://*.shopee.com.br/*",
+    "https://*.shopee.com/*",
+    "https://cf.shopee.com.br/*",
+    "https://down-id.img.susercontent.com/*",
+    "https://*.magazineluiza.com.br/*",
+    "https://*.magazinevoce.com.br/*",
+    "https://*.magalu.com.br/*",
+    "https://*.cursos24horas.com.br/*",
+    "https://*.pinterest.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pinterest Pin Sharer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.pinterest.com/*"],
+      "js": ["pinterest.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
